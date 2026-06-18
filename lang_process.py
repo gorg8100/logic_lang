@@ -118,7 +118,7 @@ def parse_elem_conn(elem_conn: str) -> tuple[str, int]:
 
 
 class Parser:
-    elements_inp_stat: dict[str, int] = {}
+    elements_inp_stat: dict[str, dict[int, int]] = {}
     lines: list[str]
     parsing_type: Literal["elements", "scheme"] = None
     logic_circuit: LogicCircuit
@@ -167,3 +167,7 @@ class Parser:
         from_elem_name, out_number = parse_elem_conn(from_elem)
         to_elem_name, inp_number = parse_elem_conn(to_elem)
         self.logic_circuit.add_connection(from_elem_name, out_number, to_elem_name, inp_number)
+        if self.elements_inp_stat.setdefault(to_elem_name, {}).setdefault(inp_number, 1) > 1:
+            raise RuntimeError("only one output can be connected to one input")
+        else:
+            self.elements_inp_stat[to_elem_name][inp_number] += 1

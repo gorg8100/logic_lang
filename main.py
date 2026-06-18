@@ -2,7 +2,7 @@ from lang_process import *
 
 
 def main():
-    parser = Parser("connects.txt")
+    parser = Parser("lang.txt")
     schem = parser.parse()
     schem.debug_info()
     for i in range(5):
