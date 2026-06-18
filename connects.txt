@@ -1,0 +1,15 @@
+[elements]
+and:and
+a:const1
+b:clock_generator
+c1:connect
+c2:connect
+c3:connect
+d:connect
+[scheme]
+a->and
+b->c1
+c1->c2
+c2->c3
+c3->and.1
+and->d

@@ -1,0 +1,15 @@
+[elements]
+nor1:nor
+nor2:nor
+r:const0
+s:const0
+q:connect
+qn:connect
+[scheme]
+r->nor1
+nor1->q
+nor1->nor2
+s->nor2.1
+nor2->nor1.1
+nor2->qn
+

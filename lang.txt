@@ -1,0 +1,15 @@
+[elements]
+and:and
+or:or
+not:not
+a:const0
+b:const0
+c:const0
+d:connect
+[scheme]
+a->and
+b->and.1
+and->or
+c->or.1
+or->not
+not->d
